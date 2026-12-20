@@ -1,0 +1,63 @@
+<p align="center"><img src="assets/banner.png" alt="Accounting Office – AI Process Optimization" width="100%"></p>
+
+<p align="center"><b>Turning scattered, manual office workflows into a smart, organized and efficient digital process.</b></p>
+
+<p align="center">
+<img src="https://img.shields.io/badge/status-implemented%20with%20client-2ea44f" alt="status: implemented with client">
+<img src="https://img.shields.io/badge/AI-document%20classification-22c5e8" alt="AI document classification">
+<img src="https://img.shields.io/badge/integration-Priority-0a6e8f" alt="Priority">
+<img src="https://img.shields.io/badge/integration-Hashavshevet-0a6e8f" alt="Hashavshevet">
+<img src="https://img.shields.io/badge/integration-Rivhit-0a6e8f" alt="Rivhit">
+</p>
+
+## At a glance
+
+| | |
+|---|---|
+| **Client** | Accounting office (name withheld) |
+| **My role** | Process analysis, solution design and implementation, together with the client |
+| **Status** | Implemented with the client |
+| **Systems** | Email · Priority · Hashavshevet · Rivhit |
+
+## The business challenge
+
+Documents arrive from the office's clients by email, in many formats and at all times. Finding them, sorting them, organizing invoices by client and period, and then typing journal entries into the accounting software was slow, manual and error-prone.
+
+## The solution
+
+A smart system that reads incoming email, identifies and classifies client documents, organizes invoices by client and period, and produces a structured journal-entry file ready to import into the office's accounting software.
+
+## Key capabilities
+
+- **Email access:** locating, sorting and classifying documents received from clients
+- **Invoice management:** collecting, identifying and organizing invoices by client and period
+- **Accounting software integration:** Priority, Hashavshevet and Rivhit
+- **Journal entries:** generating a structured, organized entry file for import
+- **Automation and control:** less manual work, fewer errors, faster handling
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[Client emails<br/>with documents] --> B[Locate & sort<br/>documents]
+    B --> C[AI identification<br/>& classification]
+    C --> D[Invoices organized<br/>by client & period]
+    D --> E[Structured journal-entry file]
+    E --> F[Import to<br/>Priority · Hashavshevet · Rivhit]
+```
+
+## Business value
+
+- Manual, scattered work becomes **one organized digital workflow**
+- **Less data entry** and fewer typing mistakes
+- **Shorter handling times** and better control over what arrived and what is still missing
+
+## Screenshots
+
+> Screenshots with anonymized data will be added here.
+
+---
+
+> **Confidentiality:** this repository is a case study. The client's documents and data are private.
+
+**Revital Ben Moshe** · AI Business Solutions · [GitHub](https://github.com/Revital-Ben-Moshe) · revitalbm01@gmail.com
