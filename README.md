@@ -2,6 +2,8 @@
 
 <p align="center"><b>Turning scattered, manual office workflows into a smart, organized and efficient digital process.</b></p>
 
+<p align="center"><a href="https://revital-ben-moshe.github.io/accounting-office-ai-automation/demo/"><img src="https://img.shields.io/badge/%E2%96%B6%20Watch-the%20process%20video-22c5e8?style=for-the-badge" alt="Watch"></a></p>
+
 <p align="center">
 <img src="https://img.shields.io/badge/status-implemented%20with%20client-2ea44f" alt="status: implemented with client">
 <img src="https://img.shields.io/badge/AI-document%20classification-22c5e8" alt="AI document classification">
@@ -52,9 +54,11 @@ flowchart LR
 - **Less data entry** and fewer typing mistakes
 - **Shorter handling times** and better control over what arrived and what is still missing
 
-## Screenshots
+## Video
 
-> Screenshots with anonymized data will be added here.
+**[Watch the animated walkthrough →](https://revital-ben-moshe.github.io/accounting-office-ai-automation/demo/)** · [Download MP4](demo/accounting-office-ai.mp4)
+
+A one-minute walkthrough of the process (Hebrew). Client names and amounts in it are examples.
 
 ---
 

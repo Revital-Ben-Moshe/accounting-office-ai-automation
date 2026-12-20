@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accounting Office – AI Process Optimization</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; background: #06152b; overflow: hidden; }
+  body { display: grid; place-items: center; font-family: "Segoe UI", "Heebo", Arial, sans-serif; color: #fff; }
+  #stage { position: relative; width: 1280px; height: 720px; overflow: hidden; transform-origin: center;
+    background: radial-gradient(ellipse at 75% 20%, #17608e 0%, #0c2b52 45%, #081a33 100%); }
+  .scene { position: absolute; inset: 0; opacity: 0; }
+  .kick { position: absolute; top: 70px; right: 90px; font: 600 17px/1 "Segoe UI", sans-serif; letter-spacing: .14em; color: #22c5e8; direction: ltr; }
+  .h { position: absolute; top: 102px; right: 90px; left: 90px; font-size: 44px; font-weight: 700; line-height: 1.2; }
+  .sub { position: absolute; top: 166px; right: 90px; left: 90px; font-size: 23px; color: #b8d7ea; line-height: 1.45; }
+  .num { display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; background: #22c5e8; color: #06223d;
+    font-size: 26px; font-weight: 800; margin-left: 14px; vertical-align: middle; }
+  .card { position: absolute; background: #fff; color: #1d2733; border-radius: 14px; box-shadow: 0 14px 40px rgba(0,0,0,.35); }
+  .mail { width: 300px; height: 74px; padding: 12px 16px; font-size: 16px; display: flex; gap: 12px; align-items: center; }
+  .mail .ic { width: 42px; height: 42px; border-radius: 10px; background: #e8f1f8; display: grid; place-items: center; font-size: 22px; }
+  .mail b { display: block; font-size: 16px; } .mail span { color: #5f6b7a; font-size: 14px; }
+  .doc { width: 150px; height: 186px; padding: 14px; font-size: 13px; }
+  .doc .ln { height: 8px; border-radius: 4px; background: #dde5ec; margin: 9px 0; }
+  .tag { position: absolute; bottom: 12px; right: 12px; left: 12px; text-align: center; padding: 6px 4px; border-radius: 8px; font-weight: 700; font-size: 15px; color: #fff; }
+  .folder { width: 236px; height: 132px; padding: 18px; border-radius: 16px; }
+  .folder .ft { font-size: 19px; font-weight: 700; } .folder .fp { color: #5f6b7a; font-size: 15px; margin-top: 4px; }
+  .folder .cnt { position: absolute; bottom: 14px; left: 16px; background: #e6f4ec; color: #1e7b4a; border-radius: 20px; padding: 3px 12px; font-size: 14px; font-weight: 700; }
+  table.je { position: absolute; top: 250px; right: 150px; width: 980px; border-collapse: collapse; background: #fff; color: #1d2733;
+    border-radius: 14px; overflow: hidden; box-shadow: 0 14px 40px rgba(0,0,0,.35); font-size: 19px; }
+  table.je th { background: #0c2b52; color: #fff; padding: 13px 16px; text-align: right; font-weight: 600; }
+  table.je td { padding: 12px 16px; border-bottom: 1px solid #eef1f4; }
+  table.je th.n { text-align: left; }
+  table.je td.n { direction: ltr; text-align: left; font-variant-numeric: tabular-nums; }
+  .sys { width: 300px; height: 150px; display: grid; place-items: center; font-size: 30px; font-weight: 800; color: #0c2b52; }
+  .sys small { display: block; font-size: 15px; color: #5f6b7a; font-weight: 500; text-align: center; margin-top: 6px; }
+  .file { width: 220px; height: 120px; display: grid; place-items: center; text-align: center; font-weight: 700; font-size: 18px; color: #0c2b52; }
+  .val { position: absolute; right: 90px; width: 1100px; font-size: 34px; font-weight: 700; display: flex; align-items: center; gap: 18px; }
+  .val i { font-style: normal; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: #22c5e8; color: #06223d; font-size: 28px; }
+  .chip { position: absolute; padding: 8px 18px; border-radius: 30px; background: rgba(34,197,232,.15); border: 1px solid #22c5e8; color: #bff1fc; font-size: 20px; }
+  .bar { position: absolute; bottom: 0; right: 0; height: 5px; background: #22c5e8; }
+  .brand { position: absolute; bottom: 26px; left: 40px; font-size: 15px; color: #8fb7d2; direction: ltr; }
+  #ctl { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; }
+  #ctl button { font: 600 15px "Segoe UI", sans-serif; padding: 8px 18px; border-radius: 20px; border: 1px solid #22c5e8; background: #0c2b52; color: #fff; cursor: pointer; }
+  body.rec #ctl { display: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1 title -->
+  <div class="scene" id="s1">
+    <div class="kick" style="top:220px">CASE STUDY 02 · AI PROCESS OPTIMIZATION</div>
+    <div class="h" style="top:258px;font-size:62px">משרד רואה חשבון</div>
+    <div class="sub" style="top:345px;font-size:30px;color:#dff3fb">מהמסמכים שמגיעים במייל, ועד פקודות יומן מוכנות לייבוא</div>
+    <div class="chip" id="s1c" style="top:430px;right:90px">פרויקט שבוצע בפועל יחד עם הלקוח</div>
+  </div>
+
+  <!-- 2 problem -->
+  <div class="scene" id="s2">
+    <div class="kick">THE CHALLENGE</div>
+    <div class="h">המסמכים מגיעים מכל כיוון</div>
+    <div class="sub">חשבוניות וקבלות מהלקוחות נשלחות במייל, בכל פורמט ובכל שעה. מישהו צריך לאתר, למיין ולהקליד.</div>
+    <div id="pile"></div>
+    <div class="chip" id="s2a" style="top:600px;right:90px">עבודה ידנית</div>
+    <div class="chip" id="s2b" style="top:600px;right:270px">טעויות הקלדה</div>
+    <div class="chip" id="s2c" style="top:600px;right:465px">זמני טיפול ארוכים</div>
+    <div class="brand" style="bottom:60px;font-size:14px">* שמות לדוגמה</div>
+  </div>
+
+  <!-- 3 email access -->
+  <div class="scene" id="s3">
+    <div class="kick">STEP 1 · EMAIL ACCESS</div>
+    <div class="h"><span class="num">1</span>גישה למיילים</div>
+    <div class="sub">המערכת קוראת את תיבת הדואר, מאתרת את המסמכים שהגיעו מהלקוחות וממיינת אותם.</div>
+    <div id="inbox"></div>
+    <div class="card file" id="s3sys" style="top:330px;left:120px;width:300px;height:200px;font-size:26px;display:flex;flex-direction:column;justify-content:center;gap:8px">⚙ המערכת<span style="font-size:16px;color:#5f6b7a;font-weight:500">איתור ומיון מסמכים</span></div>
+  </div>
+
+  <!-- 4 classification -->
+  <div class="scene" id="s4">
+    <div class="kick">STEP 2 · AI CLASSIFICATION</div>
+    <div class="h"><span class="num">2</span>זיהוי וסיווג חכם</div>
+    <div class="sub">כל מסמך מזוהה ומסווג אוטומטית: מה הוא, מאיזה לקוח הוא הגיע, ולאיזו תקופה הוא שייך.</div>
+    <div id="docs"></div>
+  </div>
+
+  <!-- 5 by client & period -->
+  <div class="scene" id="s5">
+    <div class="kick">STEP 3 · INVOICE MANAGEMENT</div>
+    <div class="h"><span class="num">3</span>מסודר לפי לקוח ותקופה</div>
+    <div class="sub">החשבוניות נאספות ומאורגנות לפי לקוח ולפי תקופה, ורואים מה התקבל ומה עדיין חסר.</div>
+    <div id="folders"></div>
+  </div>
+
+  <!-- 6 journal entries -->
+  <div class="scene" id="s6">
+    <div class="kick">STEP 4 · JOURNAL ENTRIES</div>
+    <div class="h"><span class="num">4</span>קובץ פקודות יומן מובנה</div>
+    <div class="sub">מהמסמכים נבנה קובץ פקודות מסודר, בפורמט שמוכן לייבוא. בלי הקלדה ידנית.</div>
+    <table class="je" id="je"><thead><tr><th>תאריך</th><th>אסמכתא</th><th>חשבון</th><th class="n">חובה</th><th class="n">זכות</th></tr></thead><tbody></tbody></table>
+    <div class="brand" style="bottom:60px;left:150px;font-size:14px">* נתוני דוגמה בדויים</div>
+  </div>
+
+  <!-- 7 integrations -->
+  <div class="scene" id="s7">
+    <div class="kick">STEP 5 · INTEGRATION</div>
+    <div class="h"><span class="num">5</span>ייבוא ישיר למערכת הנהלת החשבונות</div>
+    <div class="sub">קובץ הפקודות מותאם למערכת שהמשרד עובד איתה.</div>
+    <div class="card file" id="s7f" style="top:370px;right:120px;display:flex;flex-direction:column;justify-content:center;gap:4px">קובץ פקודות יומן<br><span style="font-size:14px;color:#5f6b7a;font-weight:500">מוכן לייבוא</span></div>
+    <div class="card sys" id="sysA" style="top:240px;left:120px;width:280px;height:110px">Priority</div>
+    <div class="card sys" id="sysB" style="top:370px;left:120px;width:280px;height:110px">חשבשבת</div>
+    <div class="card sys" id="sysC" style="top:500px;left:120px;width:280px;height:110px">רווחית</div>
+    <svg id="s7lines" width="1280" height="720" style="position:absolute;inset:0;pointer-events:none"></svg>
+  </div>
+
+  <!-- 8 value -->
+  <div class="scene" id="s8">
+    <div class="kick">BUSINESS VALUE</div>
+    <div class="h">מתהליך ידני ומפוזר, לתהליך דיגיטלי, חכם ומסודר</div>
+    <div class="val" id="v1" style="top:240px"><i>✓</i>פחות עבודה ידנית</div>
+    <div class="val" id="v2" style="top:320px"><i>✓</i>מניעת טעויות הקלדה</div>
+    <div class="val" id="v3" style="top:400px"><i>✓</i>זמני טיפול קצרים יותר</div>
+    <div class="val" id="v4" style="top:480px"><i>✓</i>בקרה: מה התקבל ומה חסר</div>
+    <div id="s8end" style="position:absolute;bottom:70px;right:90px;left:90px;display:flex;justify-content:space-between;align-items:end">
+      <div><div style="font-size:28px;font-weight:700">Revital Ben Moshe</div><div style="font-size:18px;color:#22c5e8;direction:ltr;text-align:right">AI Business Solutions</div></div>
+      <div style="font-size:17px;color:#8fb7d2;direction:ltr">github.com/Revital-Ben-Moshe</div>
+    </div>
+  </div>
+
+  <div class="bar" id="bar"></div>
+  <div class="brand">Revital Ben Moshe · AI Business Solutions</div>
+</div>
+<div id="ctl"><button id="pp">⏸ השהיה</button><button id="rs">⟲ מההתחלה</button></div>
+
+<script>
+const T = 58;
+const SC = [[0, 5.6], [5.2, 13.4], [13, 20.6], [20.2, 28.2], [27.8, 35.6], [35.2, 43.4], [43, 50.6], [50.2, 58]];
+const $ = id => document.getElementById(id);
+const clamp = x => Math.max(0, Math.min(1, x));
+const ease = x => { x = clamp(x); return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; };
+const prog = (t, a, d = .6) => ease((t - a) / d);
+function put(el, o, dx = 0, dy = 0, s = 1) { el.style.opacity = o; el.style.transform = `translate(${dx}px,${dy}px) scale(${s})`; }
+
+// ---- build elements ----
+const MAILS = [["משה לוי בע\"מ", "חשבונית 1187 · PDF"], ["סטודיו אורן", "קבלה נובמבר · תמונה"], ["ג.ש. שיווק", "חשבונית זיכוי · PDF"], ["מאפיית הגליל", "מסמך סרוק · PDF"],
+  ["ד.ר. הנדסה", "חשבוניות אוקטובר · ZIP"], ["קפה נחלה", "קבלות · PDF"]];
+const pile = $("pile"), inbox = $("inbox");
+MAILS.forEach(([f, a], i) => {
+  const html = `<div class="ic">✉</div><div><b>${f}</b><span>📎 ${a}</span></div>`;
+  const p = document.createElement("div"); p.className = "card mail"; p.innerHTML = html; pile.appendChild(p);
+  const q = document.createElement("div"); q.className = "card mail"; q.innerHTML = html; inbox.appendChild(q);
+});
+const DOCS = [["חשבונית מס", "#17608e", "משה לוי בע\"מ · 11/2026"], ["קבלה", "#1e7b4a", "סטודיו אורן · 11/2026"], ["חשבונית זיכוי", "#c0612b", "ג.ש. שיווק · 11/2026"], ["חשבונית מס", "#17608e", "מאפיית הגליל · 10/2026"], ["קבלה", "#1e7b4a", "קפה נחלה · 11/2026"]];
+const docs = $("docs");
+DOCS.forEach(([t, c, who]) => { const d = document.createElement("div"); d.className = "card doc";
+  d.innerHTML = `<div style="font-weight:700;font-size:13px;color:#5f6b7a">${who}</div><div class="ln" style="width:80%"></div><div class="ln"></div><div class="ln" style="width:60%"></div><div class="ln" style="width:90%"></div><div class="tag" style="background:${c}">${t}</div>`;
+  docs.appendChild(d); });
+const FOLD = [["משה לוי בע\"מ", "נובמבר 2026", "12 מסמכים"], ["סטודיו אורן", "נובמבר 2026", "4 מסמכים"], ["ג.ש. שיווק", "נובמבר 2026", "7 מסמכים"],
+  ["מאפיית הגליל", "אוקטובר 2026", "9 מסמכים"], ["ד.ר. הנדסה", "אוקטובר 2026", "15 מסמכים"], ["קפה נחלה", "נובמבר 2026", "6 מסמכים"]];
+const folders = $("folders");
+FOLD.forEach(([a, b, c], i) => { const f = document.createElement("div"); f.className = "card folder";
+  f.innerHTML = `<div class="ft">📁 ${a}</div><div class="fp">${b}</div><div class="cnt">${i === 4 ? "חסרים 2" : "✓ " + c}</div>`;
+  if (i === 4) f.querySelector(".cnt").style.cssText = "background:#fdf3e3;color:#9a5b00";
+  f.style.right = (90 + (i % 3) * 270) + "px"; f.style.top = (270 + Math.floor(i / 3) * 165) + "px"; folders.appendChild(f); });
+const JE = [["01/11/26", "1187", "הוצאות משרד", "1,250.00", ""], ["01/11/26", "1187", "מע\"מ תשומות", "225.00", ""], ["01/11/26", "1187", "ספקים · משה לוי", "", "1,475.00"],
+  ["03/11/26", "0042", "חומרי גלם", "3,400.00", ""], ["03/11/26", "0042", "ספקים · מאפיית הגליל", "", "3,400.00"]];
+const tb = $("je").querySelector("tbody");
+JE.forEach(r => { const tr = document.createElement("tr"); tr.innerHTML = r.map((x, i) => `<td class="${i > 2 ? "n" : ""}">${x}</td>`).join(""); tb.appendChild(tr); });
+
+// ---- timeline ----
+function render(t) {
+  SC.forEach(([a, b], i) => { const o = Math.min(clamp((t - a) / .5), clamp((b - t) / .5)); $("s" + (i + 1)).style.opacity = i === 7 ? clamp((t - a) / .5) : o; });
+  $("bar").style.width = (t / T * 100) + "%";
+  // 1
+  put($("s1c"), prog(t, 1.4), 0, 20 * (1 - prog(t, 1.4)));
+  // 2: mails pile up in a mess
+  [...pile.children].forEach((m, i) => { const p = prog(t, 6 + i * .45, .7), r = [-7, 5, -3, 8, -5, 4][i];
+    m.style.right = (560 + (i % 3) * 120) + "px"; m.style.top = (250 + i * 52) + "px";
+    m.style.opacity = p; m.style.transform = `translate(${-200 * (1 - p)}px,0) rotate(${r}deg)`; });
+  ["s2a", "s2b", "s2c"].forEach((id, i) => put($(id), prog(t, 9.6 + i * .5), 0, 16 * (1 - prog(t, 9.6 + i * .5))));
+  // 3: inbox list on the right, each mail flies into the system
+  [...inbox.children].forEach((m, i) => { const a = prog(t, 13.4 + i * .25, .5), f = prog(t, 15.4 + i * .6, .9);
+    m.style.right = "90px"; m.style.top = (232 + i * 72) + "px";
+    m.style.opacity = a * (1 - f * .85); m.style.transform = `translate(${-560 * f}px,${(400 - (232 + i * 72)) * f}px) scale(${1 - .5 * f})`; });
+  put($("s3sys"), prog(t, 14), 0, 0, .9 + .1 * prog(t, 14));
+  $("s3sys").style.boxShadow = `0 0 ${10 + 30 * Math.abs(Math.sin(t * 3)) * prog(t, 15.4)}px rgba(34,197,232,.8)`;
+  // 4: docs appear, then tags stamp on
+  [...docs.children].forEach((d, i) => { const a = prog(t, 20.8 + i * .3), g = prog(t, 22.6 + i * .7, .4);
+    d.style.right = (90 + i * 222) + "px"; d.style.top = "300px"; put(d, a, 0, 30 * (1 - a));
+    const tag = d.querySelector(".tag"); tag.style.opacity = g; tag.style.transform = `scale(${1.6 - .6 * g})`; });
+  // 5: folders
+  [...folders.children].forEach((f, i) => { const a = prog(t, 28.6 + i * .35); put(f, a, 0, 24 * (1 - a), .94 + .06 * a); });
+  // 6: rows of the journal entry
+  put($("je"), prog(t, 36), 0, 20 * (1 - prog(t, 36)));
+  [...tb.children].forEach((r, i) => { const a = prog(t, 37 + i * .6, .4); r.style.opacity = a; r.style.background = a < 1 ? `rgba(34,197,232,${.25 * (1 - a)})` : ""; });
+  // 7: file to three systems
+  put($("s7f"), prog(t, 43.6));
+  ["sysA", "sysB", "sysC"].forEach((id, i) => put($(id), prog(t, 44.4 + i * .5), -30 * (1 - prog(t, 44.4 + i * .5))));
+  const L = [[0, 295], [0, 425], [0, 555]], svg = $("s7lines");
+  svg.innerHTML = L.map(([y1, y2], i) => { const p = prog(t, 45.8 + i * .6, .8), x1 = 1280 - 120 - 220, x2 = 120 + 280, x = x1 + (x2 - x1) * p, y = 430 + (y2 - 430) * p;
+    return `<line x1="${x1}" y1="430" x2="${x}" y2="${y}" stroke="#22c5e8" stroke-width="4" stroke-dasharray="10 8" opacity="${p ? 1 : 0}"/>` +
+      (p >= 1 ? `<circle cx="${x2 + 8}" cy="${y2}" r="8" fill="#22c5e8"/>` : ""); }).join("");
+  // 8: value
+  ["v1", "v2", "v3", "v4"].forEach((id, i) => { const a = prog(t, 51 + i * .6); put($(id), a, -40 * (1 - a)); });
+  put($("s8end"), prog(t, 54));
+}
+window.render = render;
+
+// ---- playback (not used while recording) ----
+function fit() { const s = Math.min(innerWidth / 1280, innerHeight / 720); $("stage").style.transform = `scale(${s})`; }
+addEventListener("resize", fit); fit();
+let playing = !/rec/.test(location.search), t0 = performance.now(), held = 0;
+if (!playing) document.body.classList.add("rec");
+function loop(now) { if (playing) render(((now - t0) / 1000) % (T + 2)); requestAnimationFrame(loop); }
+requestAnimationFrame(loop);
+$("pp").onclick = () => { if (playing) { held = performance.now() - t0; playing = false; $("pp").textContent = "▶ המשך"; } else { t0 = performance.now() - held; playing = true; $("pp").textContent = "⏸ השהיה"; } };
+$("rs").onclick = () => { t0 = performance.now(); playing = true; $("pp").textContent = "⏸ השהיה"; };
+render(0);
+</script>
+</body>
+</html>
