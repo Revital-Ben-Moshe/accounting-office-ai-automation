@@ -54,6 +54,15 @@ flowchart LR
 - **Less data entry** and fewer typing mistakes
 - **Shorter handling times** and better control over what arrived and what is still missing
 
+## Screenshots
+
+<p align="center">
+<a href="https://revital-ben-moshe.github.io/accounting-office-ai-automation/demo/"><img src="screenshots/invoices-by-client.png" alt="Invoices organized by client and period" width="49%"></a>
+<a href="https://revital-ben-moshe.github.io/accounting-office-ai-automation/demo/"><img src="screenshots/journal-entries.png" alt="Structured journal-entry file" width="49%"></a>
+</p>
+
+<p align="center"><i>Invoices organized by client and period · Structured journal-entry file ready to import (sample data)</i></p>
+
 ## Video
 
 **[Watch the animated walkthrough →](https://revital-ben-moshe.github.io/accounting-office-ai-automation/demo/)** · [Download MP4](demo/accounting-office-ai.mp4)
